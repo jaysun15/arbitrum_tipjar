@@ -1,0 +1,15 @@
+{
+  "name": "tipjar",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/frontend"
+  ],
+  "scripts": {
+    "setup": "bash setup.sh",
+    "deploy": "bash deploy.sh",
+    "start": "bash start.sh",
+    "dev": "npm run dev --workspace=packages/frontend",
+    "build:contract": "cd packages/contract && cargo build --target wasm32-unknown-unknown --release"
+  }
+}

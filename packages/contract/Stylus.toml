@@ -1,0 +1,8 @@
+[contract]
+name = "tipjar"
+
+[workspace]
+
+[workspace.networks.arbitrum-one]
+endpoint = "https://arb1.arbitrum.io/rpc"
+chain-id = 42161
