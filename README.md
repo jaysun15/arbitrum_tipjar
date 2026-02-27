@@ -2,12 +2,21 @@
 
 A full-stack tipping dApp built with **Stylus (Rust)** on Arbitrum One. Anyone can send ETH tips; tippers earn tier status (Supporter / SuperSupporter / Whale) as their cumulative total grows, unlocking a VIP Lounge where they can set a public message.
 
+## Deployments
+
+| Network | Address |
+|---------|--------|
+| Arbitrum One | [`0xba39c706dc01a10c974d5dc355e0725def232e2e`](https://arbiscan.io/address/0xba39c706dc01a10c974d5dc355e0725def232e2e) |
+| Arbitrum Sepolia | [`0xbA39c706Dc01A10C974d5DC355E0725dEf232E2e`](https://sepolia.arbiscan.io/address/0xbA39c706Dc01A10C974d5DC355E0725dEf232E2e) |
+
+> Built with [ARBuilder](https://github.com/Quantum3-Labs/ARBuilder)
+
 ## Features
 
 - **TipJar contract** (Stylus/Rust) — accepts ETH tips, tracks per-tipper totals, derives tier, emits events
 - **3 configurable tiers** — owner can update thresholds at any time
 - **VIP messages** — Supporter+ tippers can set a short public message
-- **Next.js frontend** — wagmi v2 + RainbowKit, DaisyUI, Arbitrum One only
+- **Next.js frontend** — wagmi v2 + RainbowKit, DaisyUI, supports Arbitrum One & Sepolia
 - **Leaderboard** — live list of top tippers with tier badges and VIP messages
 - **No backend** — all data read directly from the chain
 
@@ -165,3 +174,4 @@ Owner can update thresholds by calling `setThresholds()` from the Owner Panel in
 - `TipReceived(tipper, amount, newTotal, tier)`
 - `VipMessageSet(tipper, message)`
 - `ThresholdsUpdated(supporter, superSupporter, whale)`
+

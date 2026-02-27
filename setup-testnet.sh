@@ -237,8 +237,7 @@ if command -v cast &>/dev/null; then
     "initialize(address,uint256,uint256,uint256)" \
     "$OWNER_ADDRESS" "$SUP_WEI" "$SUP2_WEI" "$WHALE_WEI" \
     --private-key "$PRIVATE_KEY" \
-    --rpc-url "$RPC_URL" \
-    --max-fee-per-gas "100000000" 2>/dev/null; then
+    --rpc-url "$RPC_URL" 2>/dev/null; then
     ok "Contract initialized"
   else
     warn "Initialization tx failed — the contract may already be initialized, or call it manually:"

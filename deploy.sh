@@ -39,7 +39,7 @@ echo -e "\n${GREEN}[3/4] Estimating deployment gas…${NC}"
 cargo stylus deploy --estimate-gas \
   --private-key "$PRIVATE_KEY" \
   --endpoint "$RPC_URL" \
-  --max-fee-per-gas-gwei 0.5 2>/dev/null || true
+  --max-fee-per-gas-gwei 0.021 2>/dev/null || true
 
 echo -e "\n${YELLOW}Ready to deploy to Arbitrum One mainnet. Continue? [y/N]${NC}"
 read -r confirm
@@ -50,7 +50,7 @@ echo -e "\n${GREEN}[4/4] Deploying…${NC}"
 DEPLOY_OUT=$(cargo stylus deploy \
   --private-key "$PRIVATE_KEY" \
   --endpoint    "$RPC_URL" \
-  --max-fee-per-gas-gwei 0.5 2>&1)
+  --max-fee-per-gas-gwei 0.021 2>&1)
 echo "$DEPLOY_OUT"
 
 CONTRACT_ADDRESS=$(echo "$DEPLOY_OUT" | grep -oE '0x[a-fA-F0-9]{40}' | head -1 || true)
@@ -104,7 +104,6 @@ if command -v cast &>/dev/null; then
     "$OWNER_ADDRESS" "$SUP_WEI" "$SUP2_WEI" "$WHALE_WEI" \
     --private-key "$PRIVATE_KEY" \
     --rpc-url "$RPC_URL" \
-    --max-fee-per-gas "500000000" \
     && echo -e "${GREEN}✓ Contract initialized${NC}" \
     || echo -e "${RED}✗ Initialization failed — call initialize() manually via the UI or cast${NC}"
 else

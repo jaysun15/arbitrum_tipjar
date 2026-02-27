@@ -1,6 +1,7 @@
 'use client';
 
-import { useReadContract, useWriteContract, useWaitForTransactionReceipt, useContractEvents, useChainId } from 'wagmi';
+import { useReadContract, useWriteContract, useWaitForTransactionReceipt, usePublicClient, useChainId } from 'wagmi';
+import { useQuery } from '@tanstack/react-query';
 import { parseEther } from 'viem';
 import { getTipjarAddress, TIPJAR_ABI } from '@/config/contract';
 
@@ -144,21 +145,37 @@ export function useWithdraw() {
 /** All TipReceived events — used to build the leaderboard. */
 export function useTipReceivedEvents() {
   const address = useAddress();
-  return useContractEvents({
-    address,
-    abi: TIPJAR_ABI,
-    eventName: 'TipReceived',
-    fromBlock: BigInt(0),
+  const publicClient = usePublicClient();
+  return useQuery({
+    queryKey: ['tipReceivedEvents', address, publicClient?.chain?.id],
+    queryFn: async () => {
+      if (!publicClient || !address) return [];
+      return publicClient.getContractEvents({
+        address,
+        abi: TIPJAR_ABI,
+        eventName: 'TipReceived',
+        fromBlock: BigInt(0),
+      });
+    },
+    enabled: !!publicClient && !!address,
   });
 }
 
 /** All VipMessageSet events — used to display latest VIP messages. */
 export function useVipMessageSetEvents() {
   const address = useAddress();
-  return useContractEvents({
-    address,
-    abi: TIPJAR_ABI,
-    eventName: 'VipMessageSet',
-    fromBlock: BigInt(0),
+  const publicClient = usePublicClient();
+  return useQuery({
+    queryKey: ['vipMessageSetEvents', address, publicClient?.chain?.id],
+    queryFn: async () => {
+      if (!publicClient || !address) return [];
+      return publicClient.getContractEvents({
+        address,
+        abi: TIPJAR_ABI,
+        eventName: 'VipMessageSet',
+        fromBlock: BigInt(0),
+      });
+    },
+    enabled: !!publicClient && !!address,
   });
 }
